@@ -1,0 +1,32 @@
+<div class="container">
+  <h2>Listagem de Tutores</h2>
+  <button (click)="novoTutor()">Novo Tutor</button>
+
+  <table *ngIf="tutores.length > 0; else noData">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nome</th>
+        <th>Email</th>
+        <th>Telefone</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let tutor of tutores">
+        <td>{{ tutor.id }}</td>
+        <td>{{ tutor.nome }}</td>
+        <td>{{ tutor.email }}</td>
+        <td>{{ tutor.telefone }}</td>
+        <td>
+          <button (click)="editarTutor(tutor.id)">Editar</button>
+          <button (click)="deletarTutor(tutor.id)">Excluir</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <ng-template #noData>
+    <p>Nenhum tutor cadastrado.</p>
+  </ng-template>
+</div>

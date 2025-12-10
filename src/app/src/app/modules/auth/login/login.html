@@ -1,0 +1,20 @@
+<div class="login-container">
+  <h2>Login</h2>
+  <form [formGroup]="loginForm" (ngSubmit)="login()">
+    <div class="form-group">
+      <label for="login">Usuário (Email):</label>
+      <input id="login" type="text" formControlName="email" required>
+    </div>
+
+    <div class="form-group">
+      <label for="senha">Senha:</label>
+      <input id="senha" type="password" formControlName="senha" required>
+    </div>
+
+    <div *ngIf="loginError" class="error-message">
+      Usuário ou senha inválidos.
+    </div>
+
+    <button type="submit">Entrar</button>
+  </form>
+</div>

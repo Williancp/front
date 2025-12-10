@@ -1,0 +1,45 @@
+<div class="container">
+  <h2>{{ isEditMode ? 'Editar Tutor' : 'Novo Tutor' }}</h2>
+
+  <form [formGroup]="tutorForm" (ngSubmit)="salvar()">
+    <div class="form-group">
+      <label for="nome">Nome:</label>
+      <input id="nome" type="text" formControlName="nome" required>
+      <div *ngIf="tutorForm.get('nome')?.invalid && (tutorForm.get('nome')?.dirty || tutorForm.get('nome')?.touched)" class="error-message">
+        Nome é obrigatório.
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="email">Email:</label>
+      <input id="email" type="email" formControlName="email" required>
+      <div *ngIf="tutorForm.get('email')?.invalid && (tutorForm.get('email')?.dirty || tutorForm.get('email')?.touched)" class="error-message">
+        <span *ngIf="tutorForm.get('email')?.errors?.['required']">Email é obrigatório.</span>
+        <span *ngIf="tutorForm.get('email')?.errors?.['email']">Email inválido.</span>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="telefone">Telefone:</label>
+      <input id="telefone" type="text" formControlName="telefone" required>
+      <div *ngIf="tutorForm.get('telefone')?.invalid && (tutorForm.get('telefone')?.dirty || tutorForm.get('telefone')?.touched)" class="error-message">
+        Telefone é obrigatório.
+      </div>
+    </div>
+
+      <div class="form-group">
+          <label for="cpf">CPF:</label>
+          <input id="cpf" type="text" formControlName="cpf" required placeholder="000.000.000-00">
+          <div *ngIf="tutorForm.get('cpf')?.invalid && (tutorForm.get('cpf')?.dirty || tutorForm.get('cpf')?.touched)" class="error-message">
+              <span *ngIf="tutorForm.get('cpf')?.errors?.['required']">CPF é obrigatório.</span>
+              <span *ngIf="tutorForm.get('cpf')?.errors?.['pattern']">CPF inválido. Use o formato 000.000.000-00.</span>
+          </div>
+      </div>
+
+
+      <div class="form-actions">
+      <button type="submit" [disabled]="tutorForm.invalid">Salvar</button>
+      <button type="button" (click)="voltar()">Voltar</button>
+    </div>
+  </form>
+</div>
